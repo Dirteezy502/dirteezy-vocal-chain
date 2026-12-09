@@ -1,0 +1,52 @@
+name: Build Mac plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get JUCE
+        run: git clone --depth 1 --branch 8.0.4 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: Configure (Universal: Apple Silicon + Intel)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+
+      - name: Build
+        run: cmake --build build --config Release --target DirteezyVocalChain_AU DirteezyVocalChain_VST3 -j 4
+
+      - name: Package
+        run: |
+          set -e
+          ART="build/DirteezyVocalChain_artefacts/Release"
+          OUT="Dirteezy Vocal Chain (Mac)"
+          mkdir -p "$OUT"
+          cp -R "$ART/AU/Dirteezy Vocal Chain.component" "$OUT/"
+          cp -R "$ART/VST3/Dirteezy Vocal Chain.vst3" "$OUT/"
+          codesign --force --deep --sign - "$OUT/Dirteezy Vocal Chain.component"
+          codesign --force --deep --sign - "$OUT/Dirteezy Vocal Chain.vst3"
+          cp docs/INSTALL-MAC.txt "$OUT/INSTALL.txt"
+          ditto -c -k --keepParent "$OUT" Dirteezy-Vocal-Chain-Mac.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dirteezy-Vocal-Chain-Mac
+          path: Dirteezy-Vocal-Chain-Mac.zip
+
+      - name: Publish download (Releases → latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Dirteezy-Vocal-Chain-Mac.zip \
+            --title "Dirteezy Vocal Chain — latest Mac build" \
+            --notes "Built from ${GITHUB_SHA::7}. Download the zip, then follow INSTALL.txt inside." \
+            --target "$GITHUB_SHA"

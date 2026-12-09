@@ -1,0 +1,33 @@
+DIRTEEZY VOCAL CHAIN - MAC INSTALL
+==================================
+
+1. Unzip the download. You get two plugin files:
+     Dirteezy Vocal Chain.component   (AU)
+     Dirteezy Vocal Chain.vst3        (VST3)
+
+2. Open Terminal (Cmd+Space, type "Terminal"), then paste these lines one at a time.
+   (This assumes the unzipped folder is in your Downloads folder.)
+
+   cd ~/Downloads/"Dirteezy Vocal Chain (Mac)"
+   mkdir -p ~/Library/Audio/Plug-Ins/Components ~/Library/Audio/Plug-Ins/VST3
+   cp -R "Dirteezy Vocal Chain.component" ~/Library/Audio/Plug-Ins/Components/
+   cp -R "Dirteezy Vocal Chain.vst3" ~/Library/Audio/Plug-Ins/VST3/
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/"Dirteezy Vocal Chain.component" ~/Library/Audio/Plug-Ins/VST3/"Dirteezy Vocal Chain.vst3"
+
+   The last line tells macOS it's OK to open the plugin (it isn't signed by Apple).
+
+3. In FL Studio: Options > Manage plugins > Find installed plugins (Start scan).
+   Find "Dirteezy Vocal Chain" and tick the star to favourite it.
+
+4. Put it on your vocal mixer track.
+
+PRESETS
+- Factory presets: Init, Late Night Toronto, Melodic Bounce, Robot Trap, After Hours, Radio Call.
+- SAVE AS: name and save your own. SAVE: overwrite the one you're on. DELETE: remove one of yours.
+- Your presets are saved in: Documents/Dirteezy Vocal Chain/Presets  (FOLDER button opens it).
+- Loading a preset never changes the tuner KEY/SCALE - set those per song.
+
+TUNER
+- Set KEY and SCALE to the beat's key (or leave Chromatic).
+- RETUNE 0 ms = hard robotic tune. 20-50 ms = natural. AMOUNT = how much correction.
+- The PITCH box shows the note you're hitting and how many cents off.
